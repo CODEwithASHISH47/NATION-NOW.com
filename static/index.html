@@ -3,23 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#132238" />
+  <meta name="theme-color" content="#162842" />
   <title>NationNow — Live Global Intelligence</title>
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" href="/icon-192.png" type="image/png" />
-  <link rel="apple-touch-icon" href="/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #132238;
-      --bg-mid: #1a304d;
-      --bg-deep: #0e1a2b;
-      --card: rgba(26, 44, 72, 0.72);
-      --card-hover: rgba(32, 54, 88, 0.84);
-      --border-cyan: rgba(56, 189, 248, 0.42);
-      --border-gold: rgba(250, 204, 21, 0.34);
+      --bg: #162842;
+      --bg-mid: #1f3859;
+      --bg-deep: #101e33;
+      --card: rgba(28, 48, 78, 0.72);
+      --card-hover: rgba(35, 59, 94, 0.85);
+      --border-cyan: rgba(56, 189, 248, 0.45);
+      --border-gold: rgba(250, 204, 21, 0.36);
       --accent: #38bdf8;
       --accent-bright: #67e8f9;
       --text: #f8fafc;
@@ -29,7 +26,11 @@
       --down: #ef4444;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -46,11 +47,10 @@
       position: fixed;
       inset: 0;
       z-index: -2;
-      background-image: url('/api/backdrop');
       background-size: cover;
       background-position: center;
-      opacity: 0.22;
-      filter: grayscale(35%) contrast(1.05);
+      opacity: 0.24;
+      filter: grayscale(25%) contrast(1.05);
       pointer-events: none;
     }
 
@@ -58,8 +58,8 @@
       position: fixed;
       inset: 0;
       z-index: -1;
-      background: radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.14), transparent 55%),
-                  linear-gradient(180deg, rgba(19, 34, 56, 0.58) 0%, rgba(14, 26, 43, 0.82) 100%);
+      background: radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.16), transparent 55%),
+                  linear-gradient(180deg, rgba(22, 40, 66, 0.52) 0%, rgba(16, 30, 51, 0.78) 100%);
       pointer-events: none;
     }
 
@@ -76,7 +76,7 @@
       justify-content: space-between;
       gap: 16px;
       padding-bottom: 18px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
       margin-bottom: 22px;
     }
 
@@ -91,13 +91,17 @@
       height: 46px;
       border-radius: 12px;
       border: 1px solid var(--border-cyan);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
-      background: rgba(15, 30, 52, 0.85);
-      object-fit: cover;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+      background: rgba(18, 35, 60, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent-bright);
     }
 
     .brand h1 {
-      font-size: 1.6rem;
+      font-size: 1.62rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #ffffff;
@@ -130,9 +134,9 @@
       padding: 0 38px 0 15px;
       border-radius: 11px;
       border: 1px solid var(--border-cyan);
-      background: rgba(18, 33, 56, 0.85);
-      backdrop-filter: blur(14px);
+      background: rgba(20, 37, 62, 0.86);
       -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
       color: #ffffff;
       font-family: inherit;
       font-size: 0.92rem;
@@ -141,11 +145,13 @@
       transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
 
-    .search-input::placeholder { color: #94a3b8; }
+    .search-input::placeholder {
+      color: #94a3b8;
+    }
 
     .search-input:focus {
       border-color: var(--accent-bright);
-      background: rgba(22, 41, 68, 0.95);
+      background: rgba(24, 44, 73, 0.96);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
     }
 
@@ -158,18 +164,19 @@
       height: 22px;
       border: none;
       border-radius: 50%;
-      background: rgba(148, 163, 184, 0.22);
-      color: #e2e8f0;
+      background: rgba(148, 163, 184, 0.24);
+      color: #f1f5f9;
       font-size: 14px;
       line-height: 1;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: background 0.15s;
     }
 
     .clear-btn:hover {
-      background: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.38);
       color: #ffffff;
     }
 
@@ -180,9 +187,9 @@
       right: 0;
       max-height: 270px;
       overflow-y: auto;
-      background: rgba(17, 31, 52, 0.97);
-      backdrop-filter: blur(18px);
+      background: rgba(18, 34, 58, 0.98);
       -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
       border: 1px solid var(--border-cyan);
       border-radius: 12px;
       box-shadow: 0 14px 34px rgba(4, 10, 22, 0.55);
@@ -190,7 +197,9 @@
       display: none;
     }
 
-    .suggestions.open { display: block; }
+    .suggestions.open {
+      display: block;
+    }
 
     .suggestion-item {
       padding: 10px 14px;
@@ -203,14 +212,20 @@
       border-bottom: 1px solid rgba(148, 163, 184, 0.1);
     }
 
-    .suggestion-item:last-child { border-bottom: none; }
-    .suggestion-item:hover, .suggestion-item.active { background: rgba(56, 189, 248, 0.2); }
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggestion-item:hover,
+    .suggestion-item.active {
+      background: rgba(56, 189, 248, 0.22);
+    }
 
     .suggestion-code {
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--accent-bright);
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.15);
       padding: 2px 7px;
       border-radius: 6px;
     }
@@ -219,7 +234,7 @@
       height: 42px;
       padding: 0 18px;
       border-radius: 11px;
-      border: 1px solid rgba(103, 232, 249, 0.55);
+      border: 1px solid rgba(103, 232, 249, 0.58);
       background: linear-gradient(135deg, #38bdf8 0%, #22d3ee 100%);
       color: #081221;
       font-family: inherit;
@@ -237,7 +252,11 @@
       transform: translateY(-1px);
     }
 
-    .refresh-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
+    .refresh-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
 
     .country-header {
       display: flex;
@@ -254,7 +273,10 @@
       color: #ffffff;
     }
 
-    .country-title span { color: var(--accent); font-weight: 700; }
+    .country-title span {
+      color: var(--accent);
+      font-weight: 700;
+    }
 
     .regime-pill {
       display: inline-flex;
@@ -265,25 +287,35 @@
       font-weight: 700;
       background: rgba(34, 197, 94, 0.22);
       color: #86efac;
-      border: 1px solid rgba(74, 222, 128, 0.45);
+      border: 1px solid rgba(74, 222, 128, 0.48);
     }
 
     .regime-pill.warn {
       background: rgba(250, 204, 21, 0.2);
       color: #fde047;
-      border-color: rgba(250, 204, 21, 0.42);
+      border-color: rgba(250, 204, 21, 0.44);
     }
 
     .regime-pill.alert {
       background: rgba(239, 68, 68, 0.2);
       color: #fca5a5;
-      border-color: rgba(248, 113, 113, 0.42);
+      border-color: rgba(248, 113, 113, 0.44);
     }
 
-    .system-label { font-size: 0.92rem; color: var(--muted); font-weight: 500; }
-    .system-label strong { color: #ffffff; font-weight: 700; }
+    .system-label {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
 
-    .section { margin-bottom: 22px; }
+    .system-label strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .section {
+      margin-bottom: 22px;
+    }
 
     .section-title {
       font-size: 0.76rem;
@@ -296,32 +328,60 @@
 
     .glass-card {
       background: var(--card);
-      backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--border-cyan);
       border-radius: 14px;
       padding: 16px 18px;
-      box-shadow: 0 8px 24px rgba(6, 14, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 24px rgba(6, 14, 28, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.09);
       transition: background 0.2s, border-color 0.2s;
     }
 
-    .glass-card:hover { background: var(--card-hover); border-color: rgba(103, 232, 249, 0.65); }
-    .glass-card.gold-accent { border-color: var(--border-gold); }
-    .glass-card.gold-accent:hover { border-color: rgba(253, 224, 71, 0.6); }
+    .glass-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(103, 232, 249, 0.68);
+    }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .glass-card.gold-accent {
+      border-color: var(--border-gold);
+    }
 
-    .leader-card { display: flex; align-items: center; gap: 14px; min-height: 84px; }
+    .glass-card.gold-accent:hover {
+      border-color: rgba(253, 224, 71, 0.62);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .leader-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 84px;
+    }
 
     .avatar-box {
       width: 52px;
       height: 52px;
       border-radius: 50%;
       flex-shrink: 0;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(103, 232, 249, 0.45);
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(103, 232, 249, 0.48);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -329,7 +389,11 @@
       color: var(--accent-bright);
     }
 
-    .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
     .card-kicker {
       font-size: 0.72rem;
@@ -340,7 +404,11 @@
       margin-bottom: 4px;
     }
 
-    .leader-name { font-size: 1.08rem; font-weight: 700; color: #ffffff; }
+    .leader-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
 
     .metric-card {
       display: flex;
@@ -350,15 +418,63 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .metric-value { font-size: 1.32rem; font-weight: 800; color: #ffffff; margin: 4px 0; letter-spacing: -0.01em; }
-    .metric-sub { font-size: 0.82rem; font-weight: 600; color: var(--accent); }
-    .metric-sub.muted { color: var(--muted); font-weight: 500; }
+    .metric-value {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 4px 0;
+      letter-spacing: -0.01em;
+    }
 
-    .status-card { min-height: 92px; display: flex; flex-direction: column; justify-content: center; }
-    .status-main { font-size: 1.02rem; font-weight: 700; color: #ffffff; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .status-note { font-size: 0.88rem; color: var(--muted); margin-top: 3px; }
-    .delta-up { color: var(--up); font-weight: 700; font-size: 0.88rem; }
-    .delta-down { color: var(--down); font-weight: 700; font-size: 0.88rem; }
+    .metric-value.fx-text {
+      font-size: 1.08rem;
+    }
+
+    .metric-sub {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .metric-sub.muted {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .status-card {
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .status-main {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .delta-up {
+      color: var(--up);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .delta-down {
+      color: var(--down);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
 
     .news-card {
       display: flex;
@@ -367,6 +483,11 @@
       min-height: 128px;
       text-decoration: none;
       color: inherit;
+    }
+
+    .news-card.full-span {
+      grid-column: 1 / -1;
+      min-height: 84px;
     }
 
     .news-meta {
@@ -386,11 +507,18 @@
       line-height: 1.45;
       display: -webkit-box;
       -webkit-line-clamp: 3;
+      line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    .news-card:hover .news-headline { color: var(--accent-bright); }
+    .news-headline.muted {
+      color: var(--muted);
+    }
+
+    .news-card:hover .news-headline {
+      color: var(--accent-bright);
+    }
 
     .error-banner {
       display: none;
@@ -404,28 +532,47 @@
       font-weight: 500;
     }
 
-    .error-banner.show { display: block; }
+    .error-banner.show {
+      display: block;
+    }
 
     @media (max-width: 960px) {
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-3 { grid-template-columns: 1fr; }
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 640px) {
-      .grid-2, .grid-4 { grid-template-columns: 1fr; }
-      .controls { max-width: 100%; }
-      .country-title { font-size: 1.65rem; }
+      .grid-2,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .controls {
+        max-width: 100%;
+      }
+      .country-title {
+        font-size: 1.65rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="backdrop-layer"></div>
+  <div class="backdrop-layer" id="backdropLayer"></div>
   <div class="backdrop-vignette"></div>
 
   <div class="container">
     <header class="topbar">
       <div class="brand">
-        <img src="/icon-192.png" alt="NationNow" class="brand-icon" onerror="this.style.display='none'" />
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+        </div>
         <div>
           <h1>NationNow</h1>
           <p>Live Leadership, Economy, Markets, Weather &amp; News</p>
@@ -444,7 +591,7 @@
             aria-label="Search country"
           />
           <button type="button" id="clearSearchBtn" class="clear-btn" title="Clear search" aria-label="Clear search">&times;</button>
-          <div id="suggestionsBox" class="suggestions" role="listbox"></div>
+          <div id="suggestionsBox" class="suggestions"></div>
         </div>
         <button type="button" id="refreshBtn" class="refresh-btn">Refresh</button>
       </div>
@@ -462,11 +609,7 @@
       <h3 class="section-title">Leadership</h3>
       <div class="grid-2">
         <div class="glass-card leader-card">
-          <div class="avatar-box" id="stateAvatar">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-            </svg>
-          </div>
+          <div class="avatar-box" id="stateAvatar"></div>
           <div>
             <div class="card-kicker">Head of the State</div>
             <div class="leader-name" id="headOfState">Loading...</div>
@@ -474,11 +617,7 @@
         </div>
 
         <div class="glass-card gold-accent leader-card">
-          <div class="avatar-box" id="govAvatar">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-            </svg>
-          </div>
+          <div class="avatar-box" id="govAvatar"></div>
           <div>
             <div class="card-kicker">Head of the Government</div>
             <div class="leader-name" id="headOfGov">Loading...</div>
@@ -510,7 +649,7 @@
 
         <div class="glass-card gold-accent metric-card">
           <div class="card-kicker">Currency vs USD</div>
-          <div class="metric-value" id="fxRate" style="font-size: 1.08rem;">—</div>
+          <div class="metric-value fx-text" id="fxRate">—</div>
           <div class="metric-sub muted" id="fxName">—</div>
         </div>
       </div>
@@ -561,16 +700,19 @@
       'saudi arabia': 'SAU', indonesia: 'IDN', singapore: 'SGP', malaysia: 'MYS'
     };
 
+    const backdropLayer = document.getElementById('backdropLayer');
     const searchInput = document.getElementById('countrySearch');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
     const suggestionsBox = document.getElementById('suggestionsBox');
     const refreshBtn = document.getElementById('refreshBtn');
     const errorBanner = document.getElementById('errorBanner');
 
-    const DEFAULT_AVATAR_SVG = `
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-      </svg>`;
+    const DEFAULT_AVATAR_SVG =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+      '<path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>' +
+      '</svg>';
+
+    backdropLayer.style.backgroundImage = "url('/api/backdrop')";
 
     function escapeHtml(str) {
       return String(str ?? '')
@@ -595,7 +737,9 @@
         const img = document.createElement('img');
         img.src = imageUrl;
         img.alt = altText || 'Leader';
-        img.onerror = () => { containerEl.innerHTML = DEFAULT_AVATAR_SVG; };
+        img.addEventListener('error', () => {
+          containerEl.innerHTML = DEFAULT_AVATAR_SVG;
+        });
         containerEl.innerHTML = '';
         containerEl.appendChild(img);
       } else {
@@ -610,6 +754,398 @@
       return `Rank #${s.replace(/^#/, '')}`;
     }
 
+    function formatMoney(val, isGdp = false) {
+      if (val === null || val === undefined || val === '' || val === 'N/A') return 'N/A';
+      if (typeof val === 'number' && !isNaN(val)) {
+        if (isGdp) {
+          if (val >= 1e12) return `$${(val / 1e12).toFixed(2)}T`;
+          if (val >= 1e9) return `$${(val / 1e9).toFixed(2)}B`;
+          if (val >= 1e6) return `$${(val / 1e6).toFixed(2)}M`;
+        }
+        return `$${Math.round(val).toLocaleString('en-US')}`;
+      }
+      return String(val);
+    }
+
     function normalizeCountries(raw) {
       if (Array.isArray(raw)) {
-       
+        return raw.map(item => {
+          if (typeof item === 'string') {
+            const match = item.match(/^(.+?)\s*\(([A-Za-z]{3})\)$/);
+            return match
+              ? { name: match[1].trim(), iso3: match[2].toUpperCase() }
+              : { name: item, iso3: item.toUpperCase() };
+          }
+          return {
+            iso3: String(item.iso3 || item.code || item.id || '').toUpperCase(),
+            name: String(item.name || item.country || item.label || item.iso3 || '')
+          };
+        }).filter(c => c.iso3 && c.name);
+      }
+      if (raw && Array.isArray(raw.countries)) {
+        return normalizeCountries(raw.countries);
+      }
+      if (raw && typeof raw === 'object') {
+        return Object.entries(raw).map(([k, v]) => ({
+          iso3: k.toUpperCase(),
+          name: typeof v === 'string' ? v : (v.name || k)
+        }));
+      }
+      return [];
+    }
+
+    function resolveQueryToIso3(query) {
+      const clean = query.trim();
+      if (!clean) return null;
+
+      const parenMatch = clean.match(/\(([A-Za-z]{3})\)\s*$/);
+      if (parenMatch) return parenMatch[1].toUpperCase();
+
+      const lower = clean.toLowerCase();
+      if (ALIAS_MAP[lower]) return ALIAS_MAP[lower];
+
+      if (/^[A-Za-z]{3}$/.test(clean)) {
+        const upper = clean.toUpperCase();
+        const found = countriesList.find(c => c.iso3 === upper);
+        return found ? found.iso3 : upper;
+      }
+
+      const exact = countriesList.find(c => c.name.toLowerCase() === lower);
+      if (exact) return exact.iso3;
+
+      const starts = countriesList.find(c => c.name.toLowerCase().startsWith(lower));
+      if (starts) return starts.iso3;
+
+      const partial = countriesList.find(c => c.name.toLowerCase().includes(lower));
+      if (partial) return partial.iso3;
+
+      return null;
+    }
+
+    function renderSuggestions(query) {
+      const q = query.trim().toLowerCase();
+      let matches = countriesList;
+
+      if (q && !/\([a-z]{3}\)$/.test(q)) {
+        const aliasTarget = ALIAS_MAP[q];
+        matches = countriesList.filter(c =>
+          c.name.toLowerCase().includes(q) ||
+          c.iso3.toLowerCase().includes(q) ||
+          (aliasTarget && c.iso3 === aliasTarget)
+        );
+      }
+
+      const top = matches.slice(0, 12);
+      if (!top.length) {
+        suggestionsBox.classList.remove('open');
+        suggestionsBox.innerHTML = '';
+        return;
+      }
+
+      activeIndex = -1;
+      suggestionsBox.innerHTML = top.map((c, idx) => `
+        <div class="suggestion-item" data-iso3="${escapeHtml(c.iso3)}" data-idx="${idx}">
+          <span>${escapeHtml(c.name)}</span>
+          <span class="suggestion-code">${escapeHtml(c.iso3)}</span>
+        </div>
+      `).join('');
+      suggestionsBox.classList.add('open');
+    }
+
+    function closeSuggestions() {
+      suggestionsBox.classList.remove('open');
+      activeIndex = -1;
+    }
+
+    function pickField(obj, keys, fallback = null) {
+      if (!obj || typeof obj !== 'object') return fallback;
+      for (const k of keys) {
+        if (obj[k] !== undefined && obj[k] !== null && obj[k] !== '') return obj[k];
+      }
+      return fallback;
+    }
+
+    function renderCountryData(d, requestedIso3) {
+      const iso3 = String(pickField(d, ['iso3', 'code', 'country_code'], requestedIso3)).toUpperCase();
+      const name = pickField(d, ['name', 'country', 'country_name'], iso3);
+      currentIso3 = iso3;
+      searchInput.value = `${name} (${iso3})`;
+
+      document.getElementById('countryTitle').innerHTML = `${escapeHtml(name)} <span>(${escapeHtml(iso3)})</span>`;
+
+      const govObj = (d.government && typeof d.government === 'object') ? d.government : d;
+      const regime = pickField(govObj, ['regime', 'regime_type', 'classification', 'democracy_status', 'category', 'governance_category'], 'Unclassified');
+      const system = pickField(govObj, ['system', 'government_system', 'form_of_government', 'governance_type'], 'Not specified');
+
+      const pill = document.getElementById('regimeBadge');
+      pill.textContent = regime;
+      pill.className = 'regime-pill';
+      const rLow = String(regime).toLowerCase();
+      if (rLow.includes('hybrid') || rLow.includes('flawed') || rLow.includes('transitional')) {
+        pill.classList.add('warn');
+      } else if (rLow.includes('autocrac') || rLow.includes('authoritarian') || rLow.includes('monarch')) {
+        pill.classList.add('alert');
+      }
+
+      document.getElementById('systemText').innerHTML = `System: <strong>${escapeHtml(system)}</strong>`;
+
+      const leadObj = (d.leadership && typeof d.leadership === 'object') ? d.leadership : d;
+      const hosRaw = pickField(leadObj, ['head_of_state', 'state_head'], null);
+      const hogRaw = pickField(leadObj, ['head_of_government', 'government_head'], null);
+
+      const hosName = (hosRaw && typeof hosRaw === 'object')
+        ? pickField(hosRaw, ['name', 'full_name'], 'Not listed')
+        : (hosRaw || 'Not listed');
+      const hogName = (hogRaw && typeof hogRaw === 'object')
+        ? pickField(hogRaw, ['name', 'full_name'], 'Not listed')
+        : (hogRaw || 'Not listed');
+
+      const hosImg = (hosRaw && typeof hosRaw === 'object')
+        ? pickField(hosRaw, ['photo', 'image', 'image_url', 'avatar'], null)
+        : pickField(leadObj, ['head_of_state_image', 'head_of_state_photo', 'state_head_image'], null);
+
+      const hogImg = (hogRaw && typeof hogRaw === 'object')
+        ? pickField(hogRaw, ['photo', 'image', 'image_url', 'avatar'], null)
+        : pickField(leadObj, ['head_of_government_image', 'head_of_government_photo', 'government_head_image'], null);
+
+      document.getElementById('headOfState').textContent = hosName;
+      document.getElementById('headOfGov').textContent = hogName;
+      setAvatar(document.getElementById('stateAvatar'), hosImg, hosName);
+      setAvatar(document.getElementById('govAvatar'), hogImg, hogName);
+
+      const econObj = (d.economy && typeof d.economy === 'object') ? d.economy : d;
+      const gdpVal = pickField(econObj, ['gdp', 'gdp_formatted', 'gdp_val'], 'N/A');
+      const gdpRank = pickField(econObj, ['gdp_rank'], null);
+      document.getElementById('gdpValue').textContent = formatMoney(gdpVal, true);
+      document.getElementById('gdpRank').textContent = formatRank(gdpRank);
+
+      const pcVal = pickField(econObj, ['per_capita', 'gdp_per_capita', 'per_capita_income', 'per_capita_income_val'], 'N/A');
+      const pcRank = pickField(econObj, ['per_capita_rank', 'gdp_per_capita_rank', 'per_capita_income_rank'], null);
+      document.getElementById('perCapitaValue').textContent = formatMoney(pcVal, false);
+      document.getElementById('perCapitaRank').textContent = formatRank(pcRank);
+
+      const hdiObj = (d.hdi && typeof d.hdi === 'object') ? d.hdi : econObj;
+      const hdiRankRaw = pickField(hdiObj, ['hdi_rank', 'rank', 'hdi_val'], null);
+      const hdiScoreRaw = pickField(hdiObj, ['hdi_score', 'score'], null);
+      document.getElementById('hdiRank').textContent = (hdiRankRaw && hdiRankRaw !== 'Unranked' && hdiRankRaw !== 'N/A')
+        ? (String(hdiRankRaw).startsWith('#') || String(hdiRankRaw).toLowerCase().startsWith('rank') ? hdiRankRaw : `#${hdiRankRaw}`)
+        : 'Unranked';
+      document.getElementById('hdiScore').textContent = `Score: ${hdiScoreRaw || 'N/A'}`;
+
+      const fxObj = (d.currency && typeof d.currency === 'object')
+        ? d.currency
+        : (d.fx && typeof d.fx === 'object' ? d.fx : econObj);
+      const fxDisplay = pickField(fxObj, ['currency_vs_usd', 'currency_text', 'display'], null);
+      if (fxDisplay) {
+        document.getElementById('fxRate').textContent = fxDisplay;
+        document.getElementById('fxName').textContent = pickField(fxObj, ['currency_name', 'name'], 'USD Benchmark');
+      } else {
+        const rate = pickField(fxObj, ['exchange_rate', 'rate', 'usd_rate', 'currency_rate'], null);
+        const code = pickField(fxObj, ['currency_code', 'code'], '');
+        const cName = pickField(fxObj, ['currency_name', 'currency', 'name'], '');
+        document.getElementById('fxRate').textContent = rate ? `1$ = ${rate} ${code}`.trim() : 'N/A';
+        document.getElementById('fxName').textContent = cName || code || '—';
+      }
+
+      const stockRaw = pickField(d, ['stock', 'stock_market', 'market', 'markets'], null);
+      const stockLabelEl = document.getElementById('stockLabel');
+      const stockMainEl = document.getElementById('stockMain');
+      const stockNoteEl = document.getElementById('stockNote');
+
+      if (!stockRaw || typeof stockRaw === 'string') {
+        stockLabelEl.textContent = 'Benchmark Index';
+        stockMainEl.textContent = stockRaw || 'No major benchmark index tracked.';
+        stockNoteEl.textContent = '';
+      } else {
+        const idxName = pickField(stockRaw, ['index_name', 'name', 'index', 'symbol'], 'Benchmark Index');
+        const price = pickField(stockRaw, ['price', 'value', 'level', 'close'], null);
+        const changePct = pickField(stockRaw, ['change_percent', 'change_pct', 'percent_change', 'change'], null);
+        const msg = pickField(stockRaw, ['message', 'status', 'note'], '');
+
+        stockLabelEl.textContent = idxName;
+        if (price !== null) {
+          let deltaHtml = '';
+          if (changePct !== null) {
+            const num = parseFloat(String(changePct).replace('%', ''));
+            const cls = (!isNaN(num) && num < 0) ? 'delta-down' : 'delta-up';
+            const sign = (!isNaN(num) && num > 0 && !String(changePct).startsWith('+')) ? '+' : '';
+            deltaHtml = `<span class="${cls}">${escapeHtml(sign + changePct + (String(changePct).includes('%') ? '' : '%'))}</span>`;
+          }
+          stockMainEl.innerHTML = `${escapeHtml(price)} ${deltaHtml}`;
+          stockNoteEl.textContent = msg;
+        } else {
+          stockMainEl.textContent = msg || 'No major benchmark index tracked.';
+          stockNoteEl.textContent = '';
+        }
+      }
+
+      const capital = pickField(d, ['capital', 'capital_city'], '');
+      const weatherRaw = pickField(d, ['weather', 'current_weather'], null);
+      const wCity = (weatherRaw && typeof weatherRaw === 'object')
+        ? pickField(weatherRaw, ['city', 'capital', 'location'], capital)
+        : capital;
+      document.getElementById('weatherLabel').textContent = wCity
+        ? `Current Weather · ${String(wCity).toUpperCase()}`
+        : 'Current Weather';
+
+      const wMainEl = document.getElementById('weatherMain');
+      const wNoteEl = document.getElementById('weatherNote');
+
+      if (!weatherRaw || typeof weatherRaw === 'string') {
+        wMainEl.textContent = weatherRaw || 'Weather data unavailable';
+        wNoteEl.textContent = '';
+      } else {
+        const temp = pickField(weatherRaw, ['temp', 'temperature', 'temp_c'], null);
+        const cond = pickField(weatherRaw, ['condition', 'description', 'summary', 'weather_text'], '');
+        const wind = pickField(weatherRaw, ['wind', 'wind_speed', 'wind_kmh'], null);
+        const humidity = pickField(weatherRaw, ['humidity'], null);
+
+        if (temp !== null) {
+          const tempStr = String(temp).includes('°') ? temp : `${temp}°C`;
+          wMainEl.textContent = cond ? `${tempStr} · ${cond}` : tempStr;
+          const parts = [];
+          if (humidity !== null) parts.push(`Humidity: ${humidity}%`);
+          if (wind !== null) parts.push(`Wind: ${wind}`);
+          wNoteEl.textContent = parts.join(' · ');
+        } else {
+          wMainEl.textContent = pickField(weatherRaw, ['message', 'status'], 'Weather data unavailable');
+          wNoteEl.textContent = '';
+        }
+      }
+
+      const newsList = pickField(d, ['news', 'developments', 'latest_developments', 'articles'], []);
+      const newsGrid = document.getElementById('newsGrid');
+
+      if (Array.isArray(newsList) && newsList.length > 0) {
+        newsGrid.innerHTML = newsList.slice(0, 3).map(item => {
+          const cat = pickField(item, ['category', 'topic', 'tag'], 'WORLD');
+          const src = pickField(item, ['source', 'publisher', 'outlet'], 'NEWS');
+          const dt = pickField(item, ['date', 'published', 'published_at'], '');
+          const title = pickField(item, ['title', 'headline', 'snippet'], 'No headline available');
+          const url = pickField(item, ['url', 'link'], '');
+          const metaLine = [cat, src, dt].filter(Boolean).join(' · ');
+
+          if (url && url.startsWith('http')) {
+            return `
+              <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="glass-card news-card">
+                <div class="news-meta">${escapeHtml(metaLine)}</div>
+                <div class="news-headline">${escapeHtml(title)}</div>
+              </a>`;
+          }
+          return `
+            <div class="glass-card news-card">
+              <div class="news-meta">${escapeHtml(metaLine)}</div>
+              <div class="news-headline">${escapeHtml(title)}</div>
+            </div>`;
+        }).join('');
+      } else {
+        newsGrid.innerHTML = `
+          <div class="glass-card news-card full-span">
+            <div class="news-meta">Latest Developments</div>
+            <div class="news-headline muted">No recent news articles returned for ${escapeHtml(name)}.</div>
+          </div>`;
+      }
+    }
+
+    async function loadCountry(iso3, forceRefresh = false) {
+      const targetIso = String(iso3 || currentIso3 || DEFAULT_ISO3).toUpperCase();
+      showError('');
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = 'Loading...';
+
+      try {
+        const url = forceRefresh
+          ? `/api/country/${encodeURIComponent(targetIso)}?refresh=1`
+          : `/api/country/${encodeURIComponent(targetIso)}`;
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error(`Country lookup failed (${resp.status})`);
+        const data = await resp.json();
+        renderCountryData(data, targetIso);
+      } catch (err) {
+        console.error(err);
+        showError(`Could not load live data for "${targetIso}". Please check the country name or try again.`);
+      } finally {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = 'Refresh';
+      }
+    }
+
+    async function initApp() {
+      setAvatar(document.getElementById('stateAvatar'), null, 'Head of State');
+      setAvatar(document.getElementById('govAvatar'), null, 'Head of Government');
+
+      try {
+        const resp = await fetch('/api/countries');
+        if (resp.ok) {
+          const raw = await resp.json();
+          countriesList = normalizeCountries(raw);
+        }
+      } catch (err) {
+        console.warn('Could not preload country list:', err);
+      }
+      await loadCountry(DEFAULT_ISO3, false);
+    }
+
+    searchInput.addEventListener('input', (e) => renderSuggestions(e.target.value));
+    searchInput.addEventListener('focus', () => {
+      searchInput.select();
+      renderSuggestions(searchInput.value);
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+      const items = suggestionsBox.querySelectorAll('.suggestion-item');
+      if (e.key === 'ArrowDown' && items.length) {
+        e.preventDefault();
+        activeIndex = (activeIndex + 1) % items.length;
+        items.forEach((el, i) => el.classList.toggle('active', i === activeIndex));
+      } else if (e.key === 'ArrowUp' && items.length) {
+        e.preventDefault();
+        activeIndex = (activeIndex - 1 + items.length) % items.length;
+        items.forEach((el, i) => el.classList.toggle('active', i === activeIndex));
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (activeIndex >= 0 && items[activeIndex]) {
+          const chosenIso = items[activeIndex].getAttribute('data-iso3');
+          closeSuggestions();
+          loadCountry(chosenIso, false);
+        } else {
+          const resolved = resolveQueryToIso3(searchInput.value);
+          closeSuggestions();
+          if (resolved) {
+            loadCountry(resolved, false);
+          } else {
+            showError(`No matching country found for "${searchInput.value}". Try typing India, Japan, or USA.`);
+          }
+        }
+      } else if (e.key === 'Escape') {
+        closeSuggestions();
+      }
+    });
+
+    suggestionsBox.addEventListener('click', (e) => {
+      const item = e.target.closest('.suggestion-item');
+      if (!item) return;
+      const chosenIso = item.getAttribute('data-iso3');
+      closeSuggestions();
+      loadCountry(chosenIso, false);
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+      renderSuggestions('');
+    });
+
+    refreshBtn.addEventListener('click', () => {
+      const typedIso = resolveQueryToIso3(searchInput.value);
+      loadCountry(typedIso || currentIso3, true);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-wrap')) closeSuggestions();
+    });
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
