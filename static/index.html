@@ -17,10 +17,9 @@
       --bg-mid: #1a304d;
       --bg-deep: #0e1a2b;
       --card: rgba(26, 44, 72, 0.72);
-      --card-hover: rgba(32, 54, 88, 0.82);
+      --card-hover: rgba(32, 54, 88, 0.84);
       --border-cyan: rgba(56, 189, 248, 0.42);
       --border-gold: rgba(250, 204, 21, 0.34);
-      --border-subtle: rgba(148, 163, 184, 0.24);
       --accent: #38bdf8;
       --accent-bright: #67e8f9;
       --text: #f8fafc;
@@ -30,11 +29,7 @@
       --down: #ef4444;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -47,7 +42,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Brighter elevated slate canvas + subtle world-leaders backdrop */
     .backdrop-layer {
       position: fixed;
       inset: 0;
@@ -75,7 +69,6 @@
       padding: 24px 22px 44px;
     }
 
-    /* Top Navigation Bar */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -117,7 +110,6 @@
       margin-top: 2px;
     }
 
-    /* Search & Refresh Controls */
     .controls {
       display: flex;
       align-items: center;
@@ -138,7 +130,7 @@
       padding: 0 38px 0 15px;
       border-radius: 11px;
       border: 1px solid var(--border-cyan);
-      background: rgba(18, 33, 56, 0.82);
+      background: rgba(18, 33, 56, 0.85);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       color: #ffffff;
@@ -149,14 +141,12 @@
       transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
 
-    .search-input::placeholder {
-      color: #94a3b8;
-    }
+    .search-input::placeholder { color: #94a3b8; }
 
     .search-input:focus {
       border-color: var(--accent-bright);
-      background: rgba(22, 41, 68, 0.94);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+      background: rgba(22, 41, 68, 0.95);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
     }
 
     .clear-btn {
@@ -168,7 +158,7 @@
       height: 22px;
       border: none;
       border-radius: 50%;
-      background: rgba(148, 163, 184, 0.2);
+      background: rgba(148, 163, 184, 0.22);
       color: #e2e8f0;
       font-size: 14px;
       line-height: 1;
@@ -176,7 +166,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s;
     }
 
     .clear-btn:hover {
@@ -201,9 +190,7 @@
       display: none;
     }
 
-    .suggestions.open {
-      display: block;
-    }
+    .suggestions.open { display: block; }
 
     .suggestion-item {
       padding: 10px 14px;
@@ -216,14 +203,8 @@
       border-bottom: 1px solid rgba(148, 163, 184, 0.1);
     }
 
-    .suggestion-item:last-child {
-      border-bottom: none;
-    }
-
-    .suggestion-item:hover,
-    .suggestion-item.active {
-      background: rgba(56, 189, 248, 0.18);
-    }
+    .suggestion-item:last-child { border-bottom: none; }
+    .suggestion-item:hover, .suggestion-item.active { background: rgba(56, 189, 248, 0.2); }
 
     .suggestion-code {
       font-size: 0.76rem;
@@ -256,13 +237,8 @@
       transform: translateY(-1px);
     }
 
-    .refresh-btn:disabled {
-      opacity: 0.65;
-      cursor: wait;
-      transform: none;
-    }
+    .refresh-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
 
-    /* Country Header Banner */
     .country-header {
       display: flex;
       flex-wrap: wrap;
@@ -278,10 +254,7 @@
       color: #ffffff;
     }
 
-    .country-title span {
-      color: var(--accent);
-      font-weight: 700;
-    }
+    .country-title span { color: var(--accent); font-weight: 700; }
 
     .regime-pill {
       display: inline-flex;
@@ -307,21 +280,10 @@
       border-color: rgba(248, 113, 113, 0.42);
     }
 
-    .system-label {
-      font-size: 0.92rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .system-label { font-size: 0.92rem; color: var(--muted); font-weight: 500; }
+    .system-label strong { color: #ffffff; font-weight: 700; }
 
-    .system-label strong {
-      color: #ffffff;
-      font-weight: 700;
-    }
-
-    /* Section Headings */
-    .section {
-      margin-bottom: 22px;
-    }
+    .section { margin-bottom: 22px; }
 
     .section-title {
       font-size: 0.76rem;
@@ -332,7 +294,6 @@
       margin-bottom: 10px;
     }
 
-    /* Frosted Glass Cards (1px Cyan & Gold Hairline Borders — Zero Red Glow) */
     .glass-card {
       background: var(--card);
       backdrop-filter: blur(16px);
@@ -341,48 +302,18 @@
       border-radius: 14px;
       padding: 16px 18px;
       box-shadow: 0 8px 24px rgba(6, 14, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      transition: background 0.2s, border-color 0.2s;
     }
 
-    .glass-card:hover {
-      background: var(--card-hover);
-      border-color: rgba(103, 232, 249, 0.65);
-    }
+    .glass-card:hover { background: var(--card-hover); border-color: rgba(103, 232, 249, 0.65); }
+    .glass-card.gold-accent { border-color: var(--border-gold); }
+    .glass-card.gold-accent:hover { border-color: rgba(253, 224, 71, 0.6); }
 
-    .glass-card.gold-accent {
-      border-color: var(--border-gold);
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 
-    .glass-card.gold-accent:hover {
-      border-color: rgba(253, 224, 71, 0.6);
-    }
-
-    /* Grid Layouts */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    /* Leadership Cards */
-    .leader-card {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-height: 84px;
-    }
+    .leader-card { display: flex; align-items: center; gap: 14px; min-height: 84px; }
 
     .avatar-box {
       width: 52px;
@@ -398,11 +329,7 @@
       color: var(--accent-bright);
     }
 
-    .avatar-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
 
     .card-kicker {
       font-size: 0.72rem;
@@ -413,13 +340,8 @@
       margin-bottom: 4px;
     }
 
-    .leader-name {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
+    .leader-name { font-size: 1.08rem; font-weight: 700; color: #ffffff; }
 
-    /* Economy Metric Cards */
     .metric-card {
       display: flex;
       flex-direction: column;
@@ -428,62 +350,16 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .metric-value {
-      font-size: 1.32rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin: 4px 0;
-      letter-spacing: -0.01em;
-    }
+    .metric-value { font-size: 1.32rem; font-weight: 800; color: #ffffff; margin: 4px 0; letter-spacing: -0.01em; }
+    .metric-sub { font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+    .metric-sub.muted { color: var(--muted); font-weight: 500; }
 
-    .metric-sub {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
+    .status-card { min-height: 92px; display: flex; flex-direction: column; justify-content: center; }
+    .status-main { font-size: 1.02rem; font-weight: 700; color: #ffffff; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .status-note { font-size: 0.88rem; color: var(--muted); margin-top: 3px; }
+    .delta-up { color: var(--up); font-weight: 700; font-size: 0.88rem; }
+    .delta-down { color: var(--down); font-weight: 700; font-size: 0.88rem; }
 
-    .metric-sub.muted {
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    /* Stock & Weather Cards */
-    .status-card {
-      min-height: 92px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .status-main {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .status-note {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .delta-up {
-      color: var(--up);
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-
-    .delta-down {
-      color: var(--down);
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-
-    /* News Cards */
     .news-card {
       display: flex;
       flex-direction: column;
@@ -514,9 +390,7 @@
       overflow: hidden;
     }
 
-    .news-card:hover .news-headline {
-      color: var(--accent-bright);
-    }
+    .news-card:hover .news-headline { color: var(--accent-bright); }
 
     .error-banner {
       display: none;
@@ -530,30 +404,17 @@
       font-weight: 500;
     }
 
-    .error-banner.show {
-      display: block;
-    }
+    .error-banner.show { display: block; }
 
     @media (max-width: 960px) {
-      .grid-4 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .grid-3 {
-        grid-template-columns: 1fr;
-      }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
-      .grid-2,
-      .grid-4 {
-        grid-template-columns: 1fr;
-      }
-      .controls {
-        max-width: 100%;
-      }
-      .country-title {
-        font-size: 1.65rem;
-      }
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      .controls { max-width: 100%; }
+      .country-title { font-size: 1.65rem; }
     }
   </style>
 </head>
@@ -562,7 +423,6 @@
   <div class="backdrop-vignette"></div>
 
   <div class="container">
-    <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
         <img src="/icon-192.png" alt="NationNow" class="brand-icon" onerror="this.style.display='none'" />
@@ -592,14 +452,12 @@
 
     <div id="errorBanner" class="error-banner"></div>
 
-    <!-- Country Headline -->
     <section class="country-header">
       <h2 class="country-title" id="countryTitle">Serbia <span>(SRB)</span></h2>
       <span class="regime-pill" id="regimeBadge">Democracy</span>
       <span class="system-label" id="systemText">System: <strong>Parliamentary republic</strong></span>
     </section>
 
-    <!-- Leadership -->
     <section class="section">
       <h3 class="section-title">Leadership</h3>
       <div class="grid-2">
@@ -629,7 +487,6 @@
       </div>
     </section>
 
-    <!-- Economy, Currency & Development -->
     <section class="section">
       <h3 class="section-title">Economy, Currency &amp; Development</h3>
       <div class="grid-4">
@@ -659,7 +516,6 @@
       </div>
     </section>
 
-    <!-- Stock Market & Weather -->
     <section class="section">
       <h3 class="section-title">Stock Market &amp; Weather</h3>
       <div class="grid-2">
@@ -677,7 +533,6 @@
       </div>
     </section>
 
-    <!-- Top 3 Latest Developments -->
     <section class="section">
       <h3 class="section-title">Top 3 Latest Developments</h3>
       <div class="grid-3" id="newsGrid">
@@ -699,7 +554,11 @@
       usa: 'USA', us: 'USA', america: 'USA', 'united states': 'USA',
       uk: 'GBR', britain: 'GBR', 'great britain': 'GBR', england: 'GBR', 'united kingdom': 'GBR',
       uae: 'ARE', russia: 'RUS', 'south korea': 'KOR', 'north korea': 'PRK',
-      iran: 'IRN', turkey: 'TUR', vietnam: 'VNM', india: 'IND', serbia: 'SRB'
+      iran: 'IRN', turkey: 'TUR', vietnam: 'VNM', india: 'IND', serbia: 'SRB',
+      japan: 'JPN', china: 'CHN', france: 'FRA', germany: 'DEU', brazil: 'BRA',
+      canada: 'CAN', australia: 'AUS', italy: 'ITA', spain: 'ESP', pakistan: 'PAK',
+      bangladesh: 'BGD', nepal: 'NPL', 'sri lanka': 'LKA', israel: 'ISR', ukraine: 'UKR',
+      'saudi arabia': 'SAU', indonesia: 'IDN', singapore: 'SGP', malaysia: 'MYS'
     };
 
     const searchInput = document.getElementById('countrySearch');
@@ -764,9 +623,7 @@
           };
         }).filter(c => c.iso3 && c.name);
       }
-      if (raw && Array.isArray(raw.countries)) {
-        return normalizeCountries(raw.countries);
-      }
+      if (raw && Array.isArray(raw.countries)) return normalizeCountries(raw.countries);
       if (raw && typeof raw === 'object') {
         return Object.entries(raw).map(([k, v]) => ({
           iso3: k.toUpperCase(),
@@ -855,7 +712,6 @@
 
       document.getElementById('countryTitle').innerHTML = `${escapeHtml(name)} <span>(${escapeHtml(iso3)})</span>`;
 
-      // Regime & System
       const govObj = (d.government && typeof d.government === 'object') ? d.government : d;
       const regime = pickField(govObj, ['regime', 'regime_type', 'classification', 'democracy_status', 'category', 'governance_category'], 'Unclassified');
       const system = pickField(govObj, ['system', 'government_system', 'form_of_government', 'governance_type'], 'Not specified');
@@ -872,7 +728,6 @@
 
       document.getElementById('systemText').innerHTML = `System: <strong>${escapeHtml(system)}</strong>`;
 
-      // Leadership
       const leadObj = (d.leadership && typeof d.leadership === 'object') ? d.leadership : d;
       const hosRaw = pickField(leadObj, ['head_of_state', 'state_head'], null);
       const hogRaw = pickField(leadObj, ['head_of_government', 'government_head'], null);
@@ -893,7 +748,6 @@
       setAvatar(document.getElementById('stateAvatar'), hosImg, hosName);
       setAvatar(document.getElementById('govAvatar'), hogImg, hogName);
 
-      // Economy, Currency & Development
       const econObj = (d.economy && typeof d.economy === 'object') ? d.economy : d;
       const gdpVal = pickField(econObj, ['gdp', 'gdp_formatted', 'gdp_val'], 'N/A');
       const gdpRank = pickField(econObj, ['gdp_rank'], null);
@@ -913,7 +767,6 @@
         : 'Unranked';
       document.getElementById('hdiScore').textContent = `Score: ${hdiScoreRaw || 'N/A'}`;
 
-      // Currency vs USD
       const fxObj = (d.currency && typeof d.currency === 'object') ? d.currency : (d.fx && typeof d.fx === 'object' ? d.fx : econObj);
       const fxDisplay = pickField(fxObj, ['currency_vs_usd', 'currency_text', 'display'], null);
       if (fxDisplay) {
@@ -927,7 +780,6 @@
         document.getElementById('fxName').textContent = cName || code || '—';
       }
 
-      // Stock Market
       const stockRaw = pickField(d, ['stock', 'stock_market', 'market', 'markets'], null);
       const stockLabelEl = document.getElementById('stockLabel');
       const stockMainEl = document.getElementById('stockMain');
@@ -960,7 +812,6 @@
         }
       }
 
-      // Weather
       const capital = pickField(d, ['capital', 'capital_city'], '');
       const weatherRaw = pickField(d, ['weather', 'current_weather'], null);
       const wCity = (weatherRaw && typeof weatherRaw === 'object') ? pickField(weatherRaw, ['city', 'capital', 'location'], capital) : capital;
@@ -991,7 +842,6 @@
         }
       }
 
-      // Top 3 Latest Developments
       const newsList = pickField(d, ['news', 'developments', 'latest_developments', 'articles'], []);
       const newsGrid = document.getElementById('newsGrid');
 
@@ -1037,9 +887,7 @@
           ? `/api/country/${encodeURIComponent(targetIso)}?refresh=1`
           : `/api/country/${encodeURIComponent(targetIso)}`;
         const resp = await fetch(url);
-        if (!resp.ok) {
-          throw new Error(`Country lookup failed (${resp.status})`);
-        }
+        if (!resp.ok) throw new Error(`Country lookup failed (${resp.status})`);
         const data = await resp.json();
         renderCountryData(data, targetIso);
       } catch (err) {
@@ -1064,14 +912,8 @@
       await loadCountry(DEFAULT_ISO3, false);
     }
 
-    // Input typing & keyboard navigation
-    searchInput.addEventListener('input', (e) => {
-      renderSuggestions(e.target.value);
-    });
-
-    searchInput.addEventListener('focus', () => {
-      renderSuggestions(searchInput.value);
-    });
+    searchInput.addEventListener('input', (e) => renderSuggestions(e.target.value));
+    searchInput.addEventListener('focus', () => renderSuggestions(searchInput.value));
 
     searchInput.addEventListener('keydown', (e) => {
       const items = suggestionsBox.querySelectorAll('.suggestion-item');
@@ -1095,7 +937,7 @@
           if (resolved) {
             loadCountry(resolved, false);
           } else {
-            showError(`No matching country found for "${searchInput.value}". Try typing a country name like India, Japan, or USA.`);
+            showError(`No matching country found for "${searchInput.value}". Try typing India, Japan, or USA.`);
           }
         }
       } else if (e.key === 'Escape') {
@@ -1123,9 +965,7 @@
     });
 
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.search-wrap')) {
-        closeSuggestions();
-      }
+      if (!e.target.closest('.search-wrap')) closeSuggestions();
     });
 
     window.addEventListener('DOMContentLoaded', initApp);
