@@ -1,3 +1,4 @@
 fastapi
-uvicorn[standard]
-requests
+uvicorn
+pandas==3.1.2
+requests>=2.32.0
