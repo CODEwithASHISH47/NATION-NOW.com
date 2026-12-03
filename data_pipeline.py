@@ -482,57 +482,69 @@ def get_government_type(country: Dict[str, Any]) -> str:
 
 
 def fetch_country_weather(country: Dict[str, Any], force_refresh: bool = False) -> str:
-    iso3 = country["iso3"]
-    cache_key = f"weather_v1_{iso3}"
-    if not force_refresh:
-        cached = get_cached(cache_key, WEATHER_TTL_SECONDS)
-        if cached:
-            return cached
+    lat = str(country.get("latitude") or country.get("lat") or "").strip()
+    lon = str(country.get("longitude") or country.get("lon") or "").strip()
+    location_label = str(country.get("capital") or country.get("name") or "").strip()
 
-    lat = str(country.get("latitude") or "").strip()
-    lon = str(country.get("longitude") or "").strip()
-    location_label = country.get("capital") or country["name"]
-
-    if not lat or not lon:
-        try:
-            geo = requests.get(
-                "https://geocoding-api.open-meteo.com/v1/search",
-                params={"name": location_label, "count": 1, "format": "json"},
-                headers=HEADERS,
-                timeout=10,
-            ).json().get("results", [])
-            if geo:
-                lat, lon = str(geo[0]["latitude"]), str(geo[0]["longitude"])
-                location_label = geo[0].get("name", location_label)
-        except Exception:
-            pass
-
-    if not lat or not lon:
+    if not location_label:
         return "Weather data unavailable"
 
+    # 1. Primary: Open-Meteo (live, no caching)
     try:
-        resp = requests.get(
-            "https://api.open-meteo.com/v1/forecast",
-            params={
-                "latitude": lat,
-                "longitude": lon,
-                "current": "temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m",
-            },
-            headers=HEADERS,
-            timeout=10,
-        )
-        resp.raise_for_status()
-        cur = resp.json().get("current", {})
-        if cur.get("temperature_2m") is not None:
-            cond = WMO_CODES.get(int(cur.get("weather_code", 0)), "Clear")
-            summary = f"{cur['temperature_2m']}°C, {cond} | Humidity: {cur.get('relative_humidity_2m')}% | Wind: {cur.get('wind_speed_10m')} km/h ({location_label})"
-            set_cached(cache_key, summary)
-            return summary
+        if not lat or not lon:
+            geo_resp = requests.get(
+                "https://geocoding-api.open-meteo.com/v1/search",
+                params={"name": location_label, "count": 1, "language": "en", "format": "json"},
+                headers=HEADERS,
+                timeout=6,
+            )
+            if geo_resp.status_code == 200:
+                geo = geo_resp.json().get("results") or []
+                if geo:
+                    lat, lon = str(geo[0]["latitude"]), str(geo[0]["longitude"])
+                    location_label = geo[0].get("name", location_label)
+
+        if lat and lon:
+            resp = requests.get(
+                "https://api.open-meteo.com/v1/forecast",
+                params={
+                    "latitude": lat,
+                    "longitude": lon,
+                    "current": "temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m",
+                },
+                headers=HEADERS,
+                timeout=8,
+            )
+            if resp.status_code == 200:
+                cur = resp.json().get("current", {})
+                if cur.get("temperature_2m") is not None:
+                    cond = WMO_CODES.get(int(cur.get("weather_code") or 0), "Clear")
+                    return (
+                        f"{cur['temperature_2m']}°C, {cond} | "
+                        f"Humidity: {cur.get('relative_humidity_2m')}% | "
+                        f"Wind: {cur.get('wind_speed_10m')} km/h ({location_label})"
+                    )
     except Exception:
         pass
+
+    # 2. Live fallback: wttr.in (activates automatically if Render's shared IP is rate-limited)
+    try:
+        fb = requests.get(
+            f"https://wttr.in/{urllib.parse.quote(location_label)}?format=j1",
+            headers={"User-Agent": "NationNow/1.0", "Accept": "application/json"},
+            timeout=8,
+        )
+        if fb.status_code == 200:
+            cur = fb.json()["current_condition"][0]
+            temp = cur["temp_C"]
+            hum = cur["humidity"]
+            wind = cur["windspeedKmph"]
+            cond = cur["weatherDesc"][0]["value"]
+            return f"{temp}°C, {cond} | Humidity: {hum}% | Wind: {wind} km/h ({location_label})"
+    except Exception:
+        pass
+
     return "Weather data unavailable"
-
-
 def fetch_stock_market_status(iso3: str, force_refresh: bool = False) -> str:
     index_info = COUNTRY_INDICES.get(iso3)
     if not index_info:
